@@ -4,15 +4,6 @@ A small, local text-to-speech project using Piper. Generate WAV narration from
 plain-text scripts with one of four English voices, or listen to the included
 voice-introduction samples.
 
-## Voices
-
-| Voice | Voice ID | Region |
-|---|---|---|
-| Ryan | `en_US-ryan-medium` | American |
-| Lessac | `en_US-lessac-medium` | American |
-| Amy | `en_US-amy-medium` | American |
-| Alan | `en_GB-alan-medium` | British |
-
 ## Project layout
 
 ```text
@@ -54,6 +45,21 @@ On Debian or Ubuntu, install `aplay` if it is not already available:
 ```bash
 sudo apt install alsa-utils
 ```
+
+## Voices
+
+Piper has many voices across different languages, regions, and model quality
+levels. Listen to samples in the
+[Piper voice sample library](https://rhasspy.github.io/piper-samples/).
+
+This project uses these four English voices:
+
+| Voice | Voice ID | Region |
+|---|---|---|
+| Ryan | `en_US-ryan-medium` | American |
+| Lessac | `en_US-lessac-medium` | American |
+| Amy | `en_US-amy-medium` | American |
+| Alan | `en_GB-alan-medium` | British |
 
 ## Download the four voice models
 
