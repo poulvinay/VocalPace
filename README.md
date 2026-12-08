@@ -1,0 +1,112 @@
+# Local Piper TTS
+
+A small, local text-to-speech project using Piper. Generate WAV narration from
+plain-text scripts with one of four English voices, or listen to the included
+voice-introduction samples.
+
+## Voices
+
+| Voice | Voice ID | Region |
+|---|---|---|
+| Ryan | `en_US-ryan-medium` | American |
+| Lessac | `en_US-lessac-medium` | American |
+| Amy | `en_US-amy-medium` | American |
+| Alan | `en_GB-alan-medium` | British |
+
+## Project layout
+
+```text
+.
+├── README.md
+├── RULE.md
+├── requirements.txt
+├── tts.py
+├── voices/                       # Downloaded ONNX voice models and configs
+├── samples/
+│   ├── audio/                    # Four ready-to-play voice introductions
+│   ├── scripts/                  # Rails 8 and voice-test narration
+│   └── voice_introductions/      # One introduction script per voice
+└── outputs/                      # Existing and newly generated WAV files
+```
+
+The contents of `voices/`, `samples/scripts/`, and
+`samples/voice_introductions/` are intentionally excluded from Git. Keep your
+voice models and narration scripts locally in these folders.
+
+## Requirements and installation
+
+- Python 3.9 or newer
+- Linux audio playback: `aplay` from the `alsa-utils` package (optional if you
+  use another WAV player)
+
+From the project directory, create and activate a virtual environment, then
+install Piper:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+On Debian or Ubuntu, install `aplay` if it is not already available:
+
+```bash
+sudo apt install alsa-utils
+```
+
+## Download the four voice models
+
+Download the models and their matching JSON config files into `voices/`:
+
+```bash
+python -m piper_tts.download_voices --download-dir voices \
+  en_US-lessac-medium en_US-amy-medium en_US-ryan-medium en_GB-alan-medium
+```
+
+The current `piper-tts` package uses the module name `piper_tts` for this
+command. The older `python -m piper.download_voices` form does not match this
+project's installed package.
+
+## Listen to the included samples
+
+The four introduction recordings are ready to play:
+
+```bash
+aplay samples/audio/ryan.wav
+aplay samples/audio/lessac.wav
+aplay samples/audio/amy.wav
+aplay samples/audio/alan.wav
+```
+
+Other existing generated recordings are in `outputs/`: `rails8-final.wav`,
+`rails8-amy.wav`, and one `test-<voice>.wav` file for each voice.
+
+## Generate and play narration
+
+Generate a WAV using the default Ryan voice:
+
+```bash
+python tts.py \
+  --input samples/scripts/rails8.txt \
+  --output outputs/rails8-final.wav
+```
+
+Choose another downloaded voice with `--voice`:
+
+```bash
+python tts.py \
+  --input samples/voice_introductions/alan.txt \
+  --output outputs/alan.wav \
+  --voice en_GB-alan-medium
+```
+
+Play a generated WAV on Linux:
+
+```bash
+aplay outputs/rails8-final.wav
+```
+
+The generator is local after installation and model download. See
+[`RULE.md`](RULE.md) for narration formatting, headings, pauses, and pacing
+guidance.
