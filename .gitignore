@@ -2,5 +2,6 @@
 __pycache__/
 *.py[cod]
 /outputs/
+/voices/
 /samples/scripts/
 /samples/voice_introductions/
