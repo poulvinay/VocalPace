@@ -1,6 +1,7 @@
 # Local Piper TTS
 
-A small, local text-to-speech project using Piper. Generate WAV narration from
+A small, local text-to-speech project using
+[Piper](https://github.com/OHF-voice/piper1-gpl). Generate WAV narration from
 plain-text scripts with one of four English voices, or listen to the included
 voice-introduction samples.
 
@@ -52,22 +53,24 @@ Piper has many voices across different languages, regions, and model quality
 levels. Listen to samples in the
 [Piper voice sample library](https://rhasspy.github.io/piper-samples/).
 
-This project uses these four English voices:
+This project includes these four English voices. Ryan is the default high-quality
+voice. Amy and Alan are provided at medium quality because high-quality variants
+are not listed for those voices in Piper's catalog.
 
 | Voice | Voice ID | Region |
 |---|---|---|
-| Ryan | `en_US-ryan-medium` | American |
+| Ryan | `en_US-ryan-high` | American |
 | Lessac | `en_US-lessac-medium` | American |
 | Amy | `en_US-amy-medium` | American |
 | Alan | `en_GB-alan-medium` | British |
 
-## Download the four voice models
+## Download the voice models
 
 Download the models and their matching JSON config files into `voices/`:
 
 ```bash
 python -m piper_tts.download_voices --download-dir voices \
-  en_US-lessac-medium en_US-amy-medium en_US-ryan-medium en_GB-alan-medium
+  en_US-lessac-medium en_US-amy-medium en_US-ryan-high en_GB-alan-medium
 ```
 
 The current `piper-tts` package uses the module name `piper_tts` for this
@@ -90,7 +93,7 @@ Other existing generated recordings are in `outputs/`: `rails8-final.wav`,
 
 ## Generate and play narration
 
-Generate a WAV using the default Ryan voice:
+Generate a WAV using the default high-quality Ryan voice:
 
 ```bash
 python tts.py \

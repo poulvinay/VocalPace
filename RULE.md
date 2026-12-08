@@ -1,7 +1,7 @@
 # Local TTS Narration Rules
 
 **Project:** Local Piper TTS  
-**Default Voice:** `en_US-ryan-medium`  
+**Default Voice:** `en_US-ryan-high`  
 **Audio Format:** WAV  
 **Engine:** Piper TTS  
 **Purpose:** Generate natural, clear, conversational narration with consistent pacing and pauses.
@@ -226,7 +226,7 @@ End with a follow, subscribe, or engagement message.
 Default voice:
 
 ```text
-en_US-ryan-medium
+en_US-ryan-high
 ```
 
 Guidelines:

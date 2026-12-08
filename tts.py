@@ -4,7 +4,7 @@
 """
 Local TTS Narration Tool
 Engine: Piper TTS
-Default voice: en_US-ryan-medium
+Default voice: en_US-ryan-high
 """
 
 import argparse
@@ -18,7 +18,7 @@ from piper_tts import PiperVoice, SynthesisConfig
 
 BASE_DIR = Path(__file__).resolve().parent
 VOICE_DIR = BASE_DIR / "voices"
-DEFAULT_VOICE = "en_US-ryan-medium"
+DEFAULT_VOICE = "en_US-ryan-high"
 
 # All speeds are relative:
 # 1.00 = normal, above 1.00 = faster, below 1.00 = slower.
