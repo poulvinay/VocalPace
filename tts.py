@@ -300,6 +300,32 @@ def process_script(voice, script):
     return audio_params, b"".join(audio_parts)
 
 
+def generate_audio(script, output_file, voice_name=DEFAULT_VOICE):
+    """Generate a WAV file from narration text and return its path."""
+
+    output_file = Path(output_file)
+    model_path = VOICE_DIR / f"{voice_name}.onnx"
+
+    if not model_path.exists():
+        raise FileNotFoundError(
+            f"Voice model not found: {model_path}\n"
+            "Download it with: "
+            f"python -m piper_tts.download_voices --download-dir voices {voice_name}"
+        )
+
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    voice = PiperVoice.load(str(model_path))
+    params, audio = process_script(voice, script)
+
+    with wave.open(str(output_file), "wb") as output:
+        output.setnchannels(params.nchannels)
+        output.setsampwidth(params.sampwidth)
+        output.setframerate(params.framerate)
+        output.writeframes(audio)
+
+    return output_file
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Local Piper TTS narration generator"

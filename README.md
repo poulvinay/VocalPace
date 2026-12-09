@@ -93,6 +93,24 @@ Other existing generated recordings are in `outputs/`: `rails8-final.wav`,
 
 ## Generate and play narration
 
+### Desktop editor
+
+Launch the Tkinter narration editor from the project directory:
+
+```bash
+python app.py
+```
+
+Write or paste narration in the editor, then use **Add block** to insert a
+heading, feature name and description, paragraph, or pause directive. **Format
+text** trims extra whitespace and keeps paragraph breaks consistent. Choose a
+voice, then select **Generate audio**. In the completion popup, choose an output
+folder and filename. It suggests the next available name, such as
+`narration-1`, and asks before replacing an existing file. Voice models must be
+downloaded first as described above.
+
+### Command line
+
 Generate a WAV using the default high-quality Ryan voice:
 
 ```bash
