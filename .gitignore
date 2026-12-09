@@ -5,3 +5,5 @@ __pycache__/
 /voices/
 /samples/scripts/
 /samples/voice_introductions/
+/build/
+/dist/

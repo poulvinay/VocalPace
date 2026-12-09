@@ -10,14 +10,21 @@ Default voice: en_US-ryan-high
 import argparse
 import io
 import re
+import sys
 import wave
 
 from pathlib import Path
 from piper_tts import PiperVoice, SynthesisConfig
 
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 VOICE_DIR = BASE_DIR / "voices"
+if getattr(sys, "frozen", False) and not VOICE_DIR.is_dir():
+    VOICE_DIR = BASE_DIR.parent / "voices"
 DEFAULT_VOICE = "en_US-ryan-high"
 
 # All speeds are relative:

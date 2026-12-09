@@ -19,7 +19,11 @@ if sys.platform == "win32":
     import winsound
 
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 OUTPUT_DIR = BASE_DIR / "outputs"
 VOICES = (
     "en_US-ryan-high",

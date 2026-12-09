@@ -137,3 +137,46 @@ aplay outputs/rails8-final.wav
 The generator is local after installation and model download. See
 [`RULE.md`](RULE.md) for narration formatting, headings, pauses, and pacing
 guidance.
+
+### Build a desktop executable
+
+Install the build dependency on each target OS, then build there. PyInstaller
+does not cross-build Windows, macOS, and Linux executables from one OS.
+
+```bash
+python -m pip install -r requirements-build.txt
+```
+
+Build for the current OS using the checked-in spec. It includes Piper's
+phonemizer data, which audio generation needs:
+
+```bash
+python -m PyInstaller --clean app.spec
+```
+
+The app is written to `dist/`. PyInstaller ignores icons on Linux; its Linux
+installer uses `icon/VocalPace.png` for the app menu entry. Pillow is included
+in the build requirements so PyInstaller can convert the PNG for Windows and
+macOS. Build on each target OS; PyInstaller cannot cross-build platforms.
+
+### Install the build
+
+After building on the target OS, install it for the current user:
+
+```bash
+python install.py
+```
+
+The installer places the app in the user's applications area and copies the
+downloaded `voices/` models. Linux adds VocalPace to the applications menu,
+Windows adds it to the Start menu, and macOS installs it under `~/Applications`.
+
+### Uninstall
+
+Remove the current user's VocalPace installation and launcher:
+
+```bash
+python uninstall.py
+```
+
+The script asks for confirmation. Pass `--yes` to skip the prompt.
